@@ -1,0 +1,2190 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人體骨骼解剖學互動講義 | Skeleton Keywords (2026)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --axial: #b91c1c;
+      --axial-soft: #fef2f2;
+      --axial-border: #fecaca;
+      --append: #0f766e;
+      --append-soft: #f0fdfa;
+      --append-border: #99f6e4;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --sidebar-w: 270px;
+      --drawer-w: 440px;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #0f172a;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .search-box {
+      margin-top: 12px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 30px 8px 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .search-box .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+      padding: 2px 4px;
+    }
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 20px;
+    }
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 10px 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-group-label.axial { color: var(--axial); }
+    .nav-group-label.append { color: var(--append); }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      margin: 2px 0;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { background: #f1f5f9; }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-sub {
+      padding-left: 14px;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .nav-pill {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .nav-pill:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .sidebar-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      transition: margin-right 0.25s ease;
+    }
+    body.drawer-open .main-wrap {
+      margin-right: var(--drawer-w);
+    }
+
+    /* Top Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+    .hint-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Content */
+    .content {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+    }
+    .division-banner {
+      margin: 28px 0 16px;
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .division-banner:first-child { margin-top: 0; }
+    .division-banner.axial {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff;
+    }
+    .division-banner.append {
+      background: linear-gradient(135deg, #115e59, #0d9488);
+      color: #fff;
+    }
+    .division-banner h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: 0.03em;
+    }
+    .division-banner span {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .chapter-section {
+      margin-bottom: 34px;
+      scroll-margin-top: 76px;
+    }
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .chapter-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .axial-tag { background: var(--axial-soft); color: var(--axial); border: 1px solid var(--axial-border); }
+    .append-tag { background: var(--append-soft); color: var(--append); border: 1px solid var(--append-border); }
+    .chapter-header h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #0f172a;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bone-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 82px;
+    }
+    .bone-card-header {
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .bone-card-header:hover { background: #f1f5f9; }
+    .bone-card-title {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bone-card-title .en-text {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: #0f172a;
+    }
+    .bone-card-title .zh-text {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--primary);
+    }
+    .bone-card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .img-trigger-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .img-trigger-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .chevron {
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+      width: 22px;
+      text-align: center;
+    }
+    .bone-card.collapsed .chevron { transform: rotate(-90deg); }
+    .bone-card.collapsed .bone-card-body { display: none; }
+
+    .bone-card-body {
+      padding: 10px 14px 14px;
+    }
+
+    /* Item Tree */
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .item-list .item-list {
+      margin-left: 18px;
+      padding-left: 12px;
+      border-left: 2px solid #e2e8f0;
+      margin-top: 4px;
+    }
+    .anatomy-item {
+      margin: 4px 0;
+    }
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+      border: 1px solid transparent;
+    }
+    .item-row:hover {
+      background: #f8fafc;
+      border-color: #dbeafe;
+    }
+    .item-row.selected-row {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+    }
+    .item-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .term-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .term-en {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 14px;
+    }
+    .term-zh {
+      font-weight: 500;
+      color: #1d4ed8;
+      font-size: 13.5px;
+    }
+    .note-line {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: baseline;
+    }
+    .note-badge {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .row-cam {
+      opacity: 0.35;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .item-row:hover .row-cam,
+    .item-row.selected-row .row-cam {
+      opacity: 1;
+      background: #e0f2fe;
+    }
+
+    /* Quiz Masking Modes */
+    body.hide-zh .zh-text:not(.revealed) {
+      background: #cbd5e1;
+      color: transparent !important;
+      border-radius: 5px;
+      padding: 0 5px;
+      user-select: none;
+      cursor: help;
+      position: relative;
+      transition: all 0.15s;
+    }
+    body.hide-zh .zh-text:not(.revealed):hover {
+      background: #94a3b8;
+    }
+    body.hide-en .en-text:not(.revealed) {
+      background: #cbd5e1;
+      color: transparent !important;
+      border-radius: 5px;
+      padding: 0 5px;
+      user-select: none;
+      cursor: help;
+      transition: all 0.15s;
+    }
+    body.hide-en .en-text:not(.revealed):hover {
+      background: #94a3b8;
+    }
+    .zh-text.revealed, .en-text.revealed {
+      background: #fef9c3;
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+
+    /* Image Drawer */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--drawer-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    body.drawer-open .drawer {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+    }
+    .drawer-title h4 {
+      margin: 0;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    .drawer-title .drawer-zh {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .drawer-context {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .close-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .close-btn:hover { background: #f1f5f9; }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 24px;
+    }
+    .drawer-note-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .drawer-search-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .drawer-search-bar input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .img-stage {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .img-stage img {
+      max-width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      display: block;
+      background: #fff;
+    }
+    .img-loader {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #cbd5e1;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .img-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .thumb-item {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-item.active { border-color: var(--primary); }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .fallback-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .google-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .google-btn:hover { background: #1e293b; }
+    .wiki-link {
+      text-align: center;
+      font-size: 12px;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .wiki-link:hover { text-decoration: underline; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Overlay */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 35;
+    }
+    body.sidebar-open .backdrop { display: block; }
+
+    @media (max-width: 1120px) {
+      body.drawer-open .main-wrap { margin-right: 0; }
+      .drawer { width: min(440px, 100vw); }
+    }
+    @media (max-width: 860px) {
+      .sidebar { transform: translateX(-100%); }
+      body.sidebar-open .sidebar { transform: translateX(0); }
+      .main-wrap { margin-left: 0; }
+      .menu-btn { display: inline-flex; }
+      .toolbar { padding: 10px 14px; }
+      .content { padding: 16px 14px 48px; }
+      .hint-badge { display: none; }
+    }
+
+    /* Print / PDF Export Styling */
+    @media print {
+      body { background: #fff !important; display: block; font-size: 10.5pt; line-height: 1.4; }
+      .sidebar, .toolbar, .drawer, .backdrop, .img-trigger-btn, .row-cam, .chevron { display: none !important; }
+      .main-wrap { margin: 0 !important; }
+      .content { max-width: 100%; padding: 0; }
+      .bone-card.collapsed .bone-card-body { display: block !important; }
+      .bone-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid-page; margin-bottom: 10px; }
+      .division-banner {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 2px solid #334155;
+        padding: 8px 12px;
+        margin: 14px 0 8px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .bone-card-header { background: #f8fafc !important; padding: 7px 10px; }
+      .bone-card-body { padding: 6px 10px 8px; }
+      .item-row { padding: 2px 4px; border: none !important; }
+      .chapter-section { margin-bottom: 16px; }
+      .note-badge { background: transparent; padding: 0; color: #475569; }
+      /* Ensure text is readable if user prints in normal mode; if they intentionally want a blank quiz sheet, uncommenting would hide, so we show full text for notes */
+      body.hide-zh .zh-text, body.hide-en .en-text {
+        background: transparent !important;
+        color: inherit !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">🦴</div>
+        <div>
+          <h1>人體骨骼解剖學講義</h1>
+          <p>Skeleton Keywords (2026) 中英對照</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜尋英文或中文名詞、肌肉、神經..." />
+        <button class="search-clear" id="searchClear" title="清除搜尋">✕</button>
+      </div>
+    </div>
+    <nav class="nav-scroll" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      💡 點擊任一骨骼或構造即可自動載入 Wikimedia 解剖圖譜
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-wrap">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button class="menu-btn" id="menuBtn" title="開啟章節目錄">☰</button>
+        <div class="segmented" role="group" aria-label="自我測驗切換">
+          <button class="seg-btn active" data-mode="all">顯示全部</button>
+          <button class="seg-btn" data-mode="hide-zh">隱藏中文</button>
+          <button class="seg-btn" data-mode="hide-en">隱藏英文</button>
+        </div>
+        <span class="hint-badge" id="quizHint">點擊構造看圖譜；測驗模式可點遮罩翻牌</span>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn" id="toggleAllBtn">📂 全部收合</button>
+        <button class="btn btn-primary" id="printBtn">🖨️ 匯出 / 列印 PDF</button>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+  </div>
+
+  <!-- Right Image Drawer -->
+  <aside class="drawer" id="imageDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <h4 id="drawerEn">Anatomical Structure</h4>
+        <div class="drawer-zh" id="drawerZh">解剖構造</div>
+        <div class="drawer-context" id="drawerContext"></div>
+      </div>
+      <button class="close-btn" id="closeDrawerBtn" title="關閉圖譜面板">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-note-box" id="drawerNoteBox" style="display:none;"></div>
+
+      <form class="drawer-search-bar" id="drawerSearchForm">
+        <input type="text" id="drawerQueryInput" placeholder="輸入英文解剖關鍵字重新搜尋..." />
+        <button type="submit" class="btn">搜尋圖片</button>
+      </form>
+
+      <div class="img-stage" id="imgStage">
+        <div class="img-loader">請點擊任一解剖構造以載入圖片</div>
+      </div>
+      <div class="img-caption" id="imgCaption"></div>
+      <div class="thumb-strip" id="thumbStrip"></div>
+
+      <div class="fallback-box">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="google-btn" id="googleFallbackLink">
+          🔎 前往 Google 圖片搜尋此構造
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="wiki-link" id="commonsLink">
+          在 Wikimedia Commons 開啟更多結果 ↗
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Helper to concisely represent every anatomical landmark from the 10-page PDF
+    // en: English term, zh: Traditional Chinese (Taiwan medical standard)
+    // nEn: English supplementary note, nZh: Chinese supplementary note
+    // q: Custom Wikimedia Commons search query (optional)
+    // c: Nested child landmarks (optional)
+    const I = (en, zh, nEn = "", nZh = "", q = "", c = []) => ({ en, zh, nEn, nZh, q, c });
+
+    const SKELETON_DATA = [
+      // ==================== THE AXIAL SKELETON ====================
+      {
+        id: "thorax",
+        division: "axial",
+        divisionEn: "THE AXIAL SKELETON",
+        divisionZh: "中軸骨骼",
+        code: "A",
+        en: "Thorax",
+        zh: "胸廓",
+        icon: "🫁",
+        cards: [
+          {
+            id: "ribs",
+            en: "1. Ribs",
+            zh: "肋骨",
+            q: "Rib cage human anatomy",
+            items: [
+              I("a. True (vertebrocostal) ribs", "真肋（椎胸肋）", "1–7 pairs — attach directly to the sternum", "第 1–7 對 — 直接附著於胸骨", "True ribs anatomy"),
+              I("b. False (vertebrochondral) ribs", "假肋（椎軟骨肋）", "8–10 pairs — connected with the sternum indirectly → costal cartilages", "第 8–10 對 — 經由肋軟骨間接連接胸骨", "False ribs costal cartilage anatomy", [
+                I("Costal margin", "肋緣", "infrasternal (subcostal) angle", "胸骨下角（肋下角）", "Costal margin anatomy"),
+                I("Floating (vertebral or free) ribs", "浮肋（椎肋／游離肋）", "11–12 pairs — do not connect with the costal cartilages", "第 11–12 對 — 不與肋軟骨連接", "Floating ribs anatomy")
+              ]),
+              I("Typical ribs (3rd → 9th)", "典型肋骨（第 3–9 對）", "", "", "Typical rib anatomy", [
+                I("Head", "肋頭", "2 facets separated by crest of the head", "2 個關節面，由肋頭嵴分隔", "Head of rib anatomy"),
+                I("Neck", "肋頸", "", "", "Neck of rib anatomy"),
+                I("Tubercle", "肋結節", "smooth articular part → transverse process of thoracic vertebrae; rough nonarticular part → attachment of the costotransverse ligament", "平滑關節部 → 接胸椎橫突；粗糙非關節部 → 肋橫突韌帶附著處", "Tubercle of rib anatomy"),
+                I("Body (shaft)", "肋體（肋幹）", "costal angle, costal groove (for intercostal v., a., n.)", "肋角、肋溝（供肋間靜脈、動脈、神經通過）", "Costal groove rib anatomy")
+              ]),
+              I("Atypical ribs", "非典型肋骨", "", "", "First rib anatomy", [
+                I("1st rib", "第 1 肋骨", "broadest, shortest, and most sharply curved; single facet on its head; grooves for subclavian a. and v. separated by scalene tubercle", "最寬、最短且彎曲最劇烈；肋頭僅單一關節面；鎖骨下動脈溝與靜脈溝由斜角肌結節分隔", "First rib scalene tubercle anatomy"),
+                I("2nd rib", "第 2 肋骨", "two facets on its head; tuberosity for serratus anterior; attach to lateral surface of the sternal angle", "肋頭有 2 個關節面；前鋸肌粗隆；附著於胸骨角外側緣", "Second rib anatomy"),
+                I("10–12th ribs", "第 10–12 肋骨", "have only one facet on heads", "肋頭僅有單一關節面", "Ribs 10 11 12 anatomy"),
+                I("11–12th ribs", "第 11–12 肋骨", "no tubercle", "無肋結節", "Floating ribs 11 12 anatomy")
+              ])
+            ]
+          },
+          {
+            id: "sternum",
+            en: "2. Sternum",
+            zh: "胸骨",
+            q: "Sternum anatomy",
+            items: [
+              I("Manubrium", "胸骨柄", "T3–T4 level — articulate with 1st ribs and 2nd ribs", "位於 T3–T4 高度 — 與第 1 及第 2 肋骨形成關節", "Manubrium sternum anatomy", [
+                I("Jugular (or suprasternal) notch & clavicular notches", "頸靜脈切跡（胸骨上切跡）與鎖骨切跡", "", "", "Suprasternal notch sternum"),
+                I("Sternal angle", "胸骨角", "manubriosternal joint — between T3–4", "胸骨柄體關節 — 位於 T3–4 之間", "Sternal angle anatomy"),
+                I("Costal notches for 1st rib", "第 1 肋切跡", "", "", "Manubrium costal notch")
+              ]),
+              I("Body", "胸骨體", "costal notches for 2–7 ribs", "具第 2–7 肋切跡", "Body of sternum anatomy", [
+                I("Transverse ridges", "橫嵴", "fusion of its 4 originally separate sternebrae", "由原本 4 塊獨立的胸骨節融合而成", "Sternebrae sternum anatomy")
+              ]),
+              I("Xiphoid process", "劍突", "", "", "Xiphoid process anatomy"),
+              I("Infrasternal (subcostal) angle", "胸骨下角（肋下角）", "", "", "Infrasternal angle anatomy")
+            ]
+          },
+          {
+            id: "thoracic-apertures",
+            en: "3. Thoracic apertures",
+            zh: "胸廓口",
+            q: "Thoracic aperture anatomy",
+            items: [
+              I("Superior thoracic aperture", "胸廓上口", "smaller — posteriorly: vertebra T1; laterally: 1st pair of ribs and their costal cartilages; anteriorly: superior border of the manubrium", "較小 — 後方：第 1 胸椎；外側：第 1 對肋骨及肋軟骨；前方：胸骨柄上緣", "Superior thoracic aperture anatomy"),
+              I("Inferior thoracic aperture (thoracic outlet)", "胸廓下口", "larger — posteriorly: vertebra T12; posterolaterally: 11th and 12th pairs of ribs; anterolaterally: joined costal cartilages of rib 7–10; anteriorly: xiphisternal joint", "較大 — 後方：第 12 胸椎；後外側：第 11、12 對肋骨；前外側：第 7–10 肋相連之肋軟骨；前方：劍胸關節", "Inferior thoracic aperture anatomy")
+            ]
+          }
+        ]
+      },
+      {
+        id: "vertebral-column",
+        division: "axial",
+        divisionEn: "THE AXIAL SKELETON",
+        divisionZh: "中軸骨骼",
+        code: "B",
+        en: "The Vertebral Column",
+        zh: "脊柱",
+        icon: "🧬",
+        cards: [
+          {
+            id: "typical-vertebra",
+            en: "Typical Structure of Vertebrae",
+            zh: "典型椎骨構造",
+            q: "Vertebra anatomy",
+            items: [
+              I("Body", "椎體", "epiphysial rim", "骨骺緣", "Vertebral body anatomy"),
+              I("Arch", "椎弓", "pedicles and laminae", "椎弓根與椎弓板", "Vertebral arch pedicle lamina"),
+              I("Vertebral foramen", "椎孔", "vertebral canal", "構成椎管", "Vertebral foramen anatomy"),
+              I("Vertebral notches", "椎切跡", "intervertebral foramina", "構成椎間孔", "Intervertebral foramen anatomy"),
+              I("7 processes", "7 個突起", "spinous process, 2 transverse processes, 2 superior and 2 inferior articular processes", "1 個棘突、2 個橫突、2 個上關節突與 2 個下關節突", "Vertebra processes anatomy")
+            ]
+          },
+          {
+            id: "cervical-vertebrae",
+            en: "1. Cervical vertebrae",
+            zh: "頸椎",
+            subtitleEn: "smallest",
+            subtitleZh: "體積最小",
+            q: "Cervical vertebrae anatomy",
+            items: [
+              I("Body", "椎體", "broader laterally than in the anteroposterior dimension", "左右橫徑寬於前後徑", "Cervical vertebra anatomy"),
+              I("Transverse process", "橫突", "transverse foramen (vertebral arteries pass through, except C7); anterior & posterior tubercles (groove for spinal nerve); carotid tubercles (anterior tubercles of C6)", "橫突孔（供椎動脈通過，C7 除外）；前、後結節（其間為脊神經溝）；頸動脈結節（C6 之前結節）", "Cervical vertebra transverse foramen", [
+                I("Transverse foramen", "橫突孔", "vertebral arteries pass through, except C7", "椎動脈通過，C7 除外", "Transverse foramen cervical"),
+                I("Anterior & posterior tubercles", "前結節與後結節", "groove for spinal nerve", "其間形成脊神經溝", "Cervical vertebra tubercle"),
+                I("Carotid tubercles", "頸動脈結節", "anterior tubercles of C6", "第 6 頸椎（C6）之前結節", "Carotid tubercle C6")
+              ]),
+              I("Large vertebral foramina", "大型椎孔", "cervical enlargement of the spinal cord", "容納脊髓頸膨大", "Cervical vertebra foramen"),
+              I("Uncinate processes (= uncus)", "鉤狀突（鉤）", "", "", "Uncinate process cervical vertebra"),
+              I("Spinous process", "棘突", "bifid in C2–C6", "於 C2–C6 呈分叉狀", "Bifid spinous process cervical"),
+              I("C1, Atlas", "第一頸椎，寰椎", "no body, superior articular surface for occipital condyles", "無椎體，上關節面與枕骨髁相關節", "Atlas C1 vertebra anatomy", [
+                I("Anterior arch (tubercle)", "前弓（前結節）", "dental fovea", "齒突凹", "Atlas anterior arch dental fovea"),
+                I("Posterior arch (tubercle)", "後弓（後結節）", "groove for the vertebral artery", "椎動脈溝", "Atlas posterior arch vertebral artery"),
+                I("Lateral mass", "外側塊", "transverse foramen", "具橫突孔", "Atlas lateral mass")
+              ]),
+              I("C2, Axis", "第二頸椎，樞椎", "dens (odontoid process)", "齒突", "Axis C2 vertebra dens anatomy"),
+              I("C7 — Vertebra prominens", "第七頸椎 — 隆椎", "long and prominent spinous process", "長而顯著的棘突", "Vertebra prominens C7 anatomy")
+            ]
+          },
+          {
+            id: "thoracic-vertebrae",
+            en: "2. Thoracic vertebrae",
+            zh: "胸椎",
+            q: "Thoracic vertebra anatomy",
+            items: [
+              I("Costal facets on body", "椎體上的肋凹", "T1: 1 and 1/2 facets; T2–T9: superior and inferior costal demifacets; T10, 11, 12: single full facet", "T1：1 又 1/2 個肋凹；T2–T9：上、下肋半凹；T10、11、12：單一完整肋凹", "Thoracic vertebra costal facet"),
+              I("Facet for costal tubercle on transverse process", "橫突上的肋結節關節面", "not on T11–T12 → floating rib", "T11–T12 缺乏此關節面 → 對應浮肋", "Thoracic vertebra transverse costal facet")
+            ]
+          },
+          {
+            id: "lumbar-vertebrae",
+            en: "3. Lumbar vertebrae",
+            zh: "腰椎",
+            q: "Lumbar vertebra anatomy",
+            items: [
+              I("Body", "椎體", "large, wider transversely than dorsoventrally, absence of costal facets", "大而厚重，橫徑寬於前後徑，無肋凹", "Lumbar vertebra anatomy"),
+              I("Spinous process", "棘突", "thick, broad and quadrilateral in shape", "厚、寬且呈四邊形", "Lumbar vertebra lateral view"),
+              I("Transverse processes", "橫突", "rudiment of the original ribs", "原始肋骨之退化遺跡", "Lumbar vertebra transverse process"),
+              I("Mammillary processes", "乳突", "rudiment of the original transverse processes", "原始橫突之遺跡", "Mammillary process lumbar vertebra"),
+              I("Accessory processes", "副突", "", "", "Accessory process lumbar vertebra")
+            ]
+          },
+          {
+            id: "sacrum",
+            en: "4. Sacrum",
+            zh: "薦骨",
+            q: "Sacrum anatomy",
+            items: [
+              I("Base", "薦骨底", "sacral promontory", "薦骨岬", "Sacral promontory anatomy"),
+              I("Ala", "薦骨翼", "sacral tuberosity", "薦骨粗隆", "Sacrum ala anatomy", [
+                I("Auricular surface", "耳狀面", "ear-shaped articular surface for the ilium → sacroiliac joint", "耳狀關節面，與髂骨形成薦髂關節", "Sacrum auricular surface")
+              ]),
+              I("Sacral foramina", "薦孔", "anterior (ventral) and posterior (dorsal) = intervertebral foramina", "前（腹側）與後（背側）薦孔 ＝ 相當於椎間孔", "Sacral foramina anatomy"),
+              I("Pelvic surface of the sacrum", "薦骨骨盆面", "transverse line", "橫線（椎體融合痕跡）", "Sacrum anterior pelvic surface"),
+              I("Dorsal surface of the sacrum", "薦骨背面", "", "", "Sacrum posterior dorsal surface", [
+                I("Median sacral crest", "薦中嵴", "fused spinous processes except S5", "融合的棘突（S5 除外）", "Median sacral crest"),
+                I("Medial (intermediate) crest", "薦內側嵴（中間嵴）", "fused articular processes", "融合的關節突", "Intermediate sacral crest"),
+                I("Lateral sacral crest", "薦外側嵴", "fused transverse processes tips", "融合的橫突尖端", "Lateral sacral crest")
+              ]),
+              I("Sacral hiatus", "薦骨裂孔", "absence of the laminae and spinous process of S5", "缺乏第 5 薦椎（S5）之椎弓板與棘突", "Sacral hiatus anatomy"),
+              I("Sacral cornua (horn)", "薦角", "inferior articular processes of S5", "S5 之下關節突", "Sacral cornu anatomy"),
+              I("Sacral canal", "薦管", "", "", "Sacral canal anatomy")
+            ]
+          },
+          {
+            id: "coccyx",
+            en: "5. Coccyx",
+            zh: "尾骨",
+            subtitleEn: "3–5 pieces of rudimentary vertebrae",
+            subtitleZh: "由 3–5 塊退化椎骨組成",
+            q: "Coccyx anatomy",
+            items: [
+              I("Coccygeal cornua (horn)", "尾角", "", "", "Coccyx anatomy")
+            ]
+          }
+        ]
+      },
+      {
+        id: "head",
+        division: "axial",
+        divisionEn: "THE AXIAL SKELETON",
+        divisionZh: "中軸骨骼",
+        code: "C",
+        en: "The Bones of the Head (Skull)",
+        zh: "頭骨（顱骨）",
+        icon: "💀",
+        cards: [
+          {
+            id: "skull-overview",
+            en: "Skull Overview & Hyoid Bone",
+            zh: "顱骨總論與舌骨",
+            q: "Human skull anatomy",
+            items: [
+              I("I. Neurocranium", "腦顱", "bony case of the brain — frontal (1), parietal (2), temporal (2), occipital (1), sphenoid (1) = 7 bones", "保護腦部的骨盒 — 額骨(1)、頂骨(2)、顳骨(2)、枕骨(1)、蝶骨(1) ＝ 共 7 塊（註：本講義將篩骨歸於顏面顱）", "Neurocranium anatomy", [
+                I("Calvaria", "顱蓋", "skull cap", "頭蓋骨頂部", "Calvaria skull anatomy"),
+                I("Cranial base", "顱底", "anterior (frontal lobe of cerebrum), middle (temporal lobe of cerebrum), and posterior cranial fossae (cerebellum)", "顱前窩（大腦額葉）、顱中窩（大腦顳葉）、顱後窩（小腦）", "Cranial fossae base of skull")
+              ]),
+              I("II. Viscerocranium (facial skeleton)", "顏面顱（面顱）", "comprise the facial bones that mainly develop in the pharyngeal arches; surrounds mouth, nose/nasal cavity, and most of the orbit — ethmoid (1), lacrimal (2), nasal (2), maxillae (2), zygomatic (2), palatine (2), inferior nasal conchae (2), mandible (1), vomer (1) = 15 bones", "主要由咽弓發育而來，圍繞口腔、鼻腔及大部分眼眶 — 篩骨(1)、淚骨(2)、鼻骨(2)、上頜骨(2)、顴骨(2)、腭骨(2)、下鼻甲(2)、下頜骨(1)、犁骨(1) ＝ 共 15 塊", "Viscerocranium facial bones anatomy"),
+              I("Hyoid bone", "舌骨", "body", "舌骨體", "Hyoid bone anatomy", [
+                I("Greater horns", "大角", "in young people, united to the body by fibrocartilage", "年輕時以纖維軟骨與舌骨體連接", "Hyoid bone greater horn"),
+                I("Lesser horns", "小角", "connected to the body by fibrous tissue, may be partly or completely cartilaginous in some adults", "以纖維組織與舌骨體連接，部分成人仍呈部分或完全軟骨", "Hyoid bone lesser horn")
+              ])
+            ]
+          },
+          {
+            id: "frontal-bone",
+            en: "Neurocranium 1. Frontal bone",
+            zh: "腦顱 1. 額骨",
+            q: "Frontal bone anatomy",
+            items: [
+              I("Glabella", "眉間", "between superciliary arches", "位於兩側眉弓之間", "Glabella frontal bone"),
+              I("Supraorbital margin", "眶上緣", "supraorbital notch (or foramen)", "眶上切跡（或眶上孔）", "Supraorbital foramen notch"),
+              I("Frontal sinus", "額竇", "→ frontonasal duct → infundibulum → middle nasal meatus", "→ 額鼻管 → 漏斗 → 開口於中鼻道", "Frontal sinus anatomy"),
+              I("Frontal eminences", "額結節", "", "", "Frontal eminence skull"),
+              I("Frontal crest", "額嵴", "for the falx cerebri", "供大腦鐮附著", "Frontal crest inner surface"),
+              I("Foramen cecum", "盲孔", "gives passage to vessels during fetal period, usually ends blindly but contains an emissary vein when patent", "胎兒期供血管通過，通常呈盲端，暢通時內含導靜脈", "Foramen cecum skull"),
+              I("Fossa for lacrimal gland", "淚腺窩", "", "", "Fossa for lacrimal gland"),
+              I("Metopic suture", "額縫", "", "", "Metopic suture frontal bone")
+            ]
+          },
+          {
+            id: "parietal-bone",
+            en: "Neurocranium 2. Parietal bone",
+            zh: "腦顱 2. 頂骨",
+            q: "Parietal bone anatomy",
+            items: [
+              I("Superior & inferior temporal lines", "上顳線與下顳線", "", "", "Temporal lines parietal bone"),
+              I("Parietal eminence", "頂結節", "", "", "Parietal eminence"),
+              I("Groove for middle meningeal artery", "中腦膜動脈溝", "", "", "Groove for middle meningeal artery parietal"),
+              I("Groove for superior sagittal sinus", "上矢狀竇溝", "", "", "Superior sagittal sinus groove skull"),
+              I("Granular foveolae", "顆粒小凹", "location of arachnoid granulation", "蜘蛛膜顆粒所在位置", "Granular foveolae skull"),
+              I("Parietal foramen", "頂孔", "irregular, highly variable foramina, transmit emissary veins which connect scalp veins to the venous sinuses of the dura mater", "不規則且變異大，供導靜脈通過以連接頭皮靜脈與硬腦膜靜脈竇", "Parietal foramen"),
+              I("Coronal suture", "冠狀縫", "parietal / frontal bones — bregma", "頂骨與額骨之間 — 交點為前囟點（bregma）", "Coronal suture bregma"),
+              I("Sagittal suture", "矢狀縫", "parietal / parietal bones", "左右頂骨之間", "Sagittal suture skull"),
+              I("Squamous suture", "鱗狀縫", "parietal / temporal bones", "頂骨與顳骨之間", "Squamous suture skull"),
+              I("Lambdoid suture", "人字縫", "parietal / occipital bones — lambda", "頂骨與枕骨之間 — 交點為人字點（lambda）", "Lambdoid suture lambda"),
+              I("Sutural bone", "縫間骨（沃姆氏骨）", "", "", "Wormian sutural bones skull"),
+              I("Pterion", "翼點", "H-shaped sutures uniting the frontal, parietal, sphenoid (greater wing), and temporal bones", "連接額骨、頂骨、蝶骨大翼與顳骨之 H 形骨縫", "Pterion skull anatomy"),
+              I("Vertex", "顱頂點", "superior point of neurocranium", "腦顱最高點", "Vertex skull anatomy")
+            ]
+          },
+          {
+            id: "occipital-bone",
+            en: "Neurocranium 3. Occipital bone",
+            zh: "腦顱 3. 枕骨",
+            subtitleEn: "divided into squama, lateral, and basilar parts",
+            subtitleZh: "分為鱗部、外側部與基底部",
+            q: "Occipital bone anatomy",
+            items: [
+              I("a. Basilar part", "基底部", "", "", "Basilar part occipital bone", [
+                I("Clivus", "斜坡", "for pons", "承托橋腦", "Clivus skull anatomy"),
+                I("Foramen magnum", "枕骨大孔", "transmits the spinal cord, vertebral aa., and spinal accessory nerves", "通過脊髓、椎動脈與副神經脊髓根", "Foramen magnum anatomy"),
+                I("Pharyngeal tubercle", "咽結節", "for the superior pharyngeal constrictor", "供上咽縮肌附著", "Pharyngeal tubercle occipital"),
+                I("Groove for inferior petrosal sinus", "下岩竇溝", "", "", "Inferior petrosal sinus skull")
+              ]),
+              I("b. Squamous part", "鱗部", "", "", "Occipital squama anatomy", [
+                I("External occipital protuberance & crest", "枕外隆凸與枕外嵴", "for the nuchal ligament; inion = most prominent point of external occipital protuberance", "供項韌帶附著；枕外隆凸點（inion）為其最突出點", "External occipital protuberance inion"),
+                I("Superior nuchal line and inferior nuchal line", "上項線與下項線", "", "", "Nuchal lines occipital bone"),
+                I("Internal occipital protuberance & crest", "枕內隆凸與枕內嵴", "", "", "Internal occipital protuberance"),
+                I("Cerebellar fossa", "小腦窩", "", "", "Occipital bone inner surface"),
+                I("Grooves for sigmoid sinus & transverse sinus", "乙狀竇溝與橫竇溝", "", "", "Transverse sinus groove occipital")
+              ]),
+              I("c. Lateral part", "外側部", "", "", "Occipital condyle anatomy", [
+                I("Occipital condyle", "枕骨髁", "for atlas (C1)", "與第一頸椎（寰椎）相關節", "Occipital condyle"),
+                I("Condylar canal", "髁管", "transmit emissary vein that passes from sigmoid sinus to vertebral vein in neck", "通過導靜脈，由乙狀竇連接至頸部椎靜脈", "Condylar canal occipital"),
+                I("Hypoglossal canal", "舌下神經管", "transmit CN XII hypoglossal nerve", "通過第 12 對腦神經（舌下神經）", "Hypoglossal canal anatomy"),
+                I("Jugular foramen", "頸靜脈孔", "anterior part for cranial nerves: glossopharyngeal (IX), vagus (X), accessory (XI); posterior part for internal jugular vein", "前部通過第 IX（舌咽）、X（迷走）、XI（副）腦神經；後部通過內頸靜脈", "Jugular foramen anatomy")
+              ])
+            ]
+          },
+          {
+            id: "temporal-bone",
+            en: "Neurocranium 4. Temporal bone",
+            zh: "腦顱 4. 顳骨",
+            subtitleEn: "divided into 4 regions — squamous, tympanic, and petromastoid regions & styloid process",
+            subtitleZh: "分為 4 個區域 — 鱗部、鼓部、岩乳部與莖突",
+            q: "Temporal bone anatomy",
+            items: [
+              I("a. Squamous part", "鱗部", "", "", "Squamous part temporal bone", [
+                I("Zygomatic process of temporal bone", "顳骨顴突", "+ temporal process of zygomatic bone → zygomatic arch", "＋ 顴骨顳突 → 構成顴弓", "Zygomatic arch anatomy"),
+                I("Groove for the middle meningeal vessels", "中腦膜血管溝", "internal surface of bone", "位於骨內面", "Temporal bone inner surface")
+              ]),
+              I("b. Petromastoid part", "岩乳部", "", "", "Petrous part temporal bone anatomy", [
+                I("Mandibular fossa", "下頜窩", "→ fossa for the condyle of the mandible → temporomandibular (TM) joint", "容納下頜骨髁 → 形成顳下頜關節（TM joint）", "Mandibular fossa temporal bone"),
+                I("Articular tubercle", "關節結節", "", "", "Articular tubercle temporal bone"),
+                I("Mastoid process", "乳突", "", "", "Mastoid process temporal bone"),
+                I("Mastoid (digastric) notch", "乳突切跡（二腹肌切跡）", "groove for posterior belly of the digastric muscle", "二腹肌後腹附著溝", "Mastoid notch temporal bone"),
+                I("Groove for occipital artery", "枕動脈溝", "", "", "Temporal bone inferior surface"),
+                I("Mastoid foramen", "乳突孔", "transmit emissary vein to the sigmoid sinus", "通過導靜脈匯入乙狀竇", "Mastoid foramen"),
+                I("Asterion", "星點", "located at junction of 3 bones: occipital, temporal, parietal", "位於枕骨、顳骨與頂骨三骨交會處", "Asterion skull"),
+                I("Arcuate eminence", "弓狀隆起", "anterior semicircular canal", "下方對應前半規管", "Arcuate eminence temporal bone"),
+                I("Tegmen tympani", "鼓室蓋", "roof of tympanic cavity", "構成鼓室頂壁", "Tegmen tympani anatomy", [
+                  I("Auditory ossicles", "聽小骨", "malleus, incus, stapes in tympanic cavity", "鼓室內的鎚骨、砧骨、鐙骨", "Auditory ossicles malleus incus stapes")
+                ]),
+                I("Groove for the greater petrosal nerve", "大岩神經溝", "", "", "Hiatus greater petrosal nerve"),
+                I("Groove for superior petrosal sinus", "上岩竇溝", "", "", "Superior petrosal sinus temporal"),
+                I("Trigeminal impression", "三叉神經壓跡", "", "", "Trigeminal impression temporal bone"),
+                I("Stylomastoid foramen", "莖乳孔", "facial nerve", "通過面神經（CN VII）", "Stylomastoid foramen"),
+                I("Jugular fossa", "頸靜脈窩", "for the superior bulb of the internal jugular vein", "容納內頸靜脈上球", "Jugular fossa temporal bone"),
+                I("Carotid canal", "頸動脈管", "internal carotid artery", "通過內頸動脈", "Carotid canal skull"),
+                I("Groove for cartilaginous part of pharyngotympanic (auditory) tube", "耳咽管軟骨部溝", "", "", "Pharyngotympanic tube skull base"),
+                I("Foramen lacerum", "破裂孔", "between temporal bone and sphenoid bone; artifact of dried cranium, in life closed by a cartilage plate", "位於顳骨與蝶骨之間；為乾燥顱骨之假象，活體時由軟骨板封閉", "Foramen lacerum skull"),
+                I("Internal acoustic meatus", "內耳道", "facial (CN VII) and vestibulocochlear (CN VIII) nerves", "通過面神經（CN VII）與前庭耳蝸神經（CN VIII）", "Internal acoustic meatus"),
+                I("Groove for sigmoid sinus", "乙狀竇溝", "", "", "Sigmoid sinus groove temporal")
+              ]),
+              I("c. Tympanic part", "鼓部", "", "", "Tympanic part temporal bone", [
+                I("External acoustic meatus", "外耳道", "", "", "External acoustic meatus"),
+                I("Petrotympanic fissure", "岩鼓裂", "transmit chorda tympani nerve", "通過鼓索神經", "Petrotympanic fissure")
+              ]),
+              I("d. Styloid process", "莖突", "", "", "Temporal styloid process")
+            ]
+          },
+          {
+            id: "sphenoid-bone",
+            en: "Neurocranium 5. Sphenoid bone",
+            zh: "腦顱 5. 蝶骨",
+            subtitleEn: "body + 3 pairs of processes: greater and lesser wings, pterygoid processes",
+            subtitleZh: "蝶骨體 ＋ 3 對突起：大翼、小翼、翼突",
+            q: "Sphenoid bone anatomy",
+            items: [
+              I("a. Body", "蝶骨體", "", "", "Sphenoid bone superior view", [
+                I("(Pre)chiasmatic sulcus", "視交叉（前）溝", "optic chiasm", "容納視交叉", "Chiasmatic groove sphenoid"),
+                I("Sella turcica", "蝶鞍", "tuberculum sellae + hypophyseal (pituitary) fossa + dorsum sellae", "鞍結節 ＋ 垂體窩 ＋ 鞍背", "Sella turcica anatomy"),
+                I("Anterior and posterior clinoid processes", "前床突與後床突", "attachment of tentorium cerebelli", "小腦天幕附著處", "Clinoid processes sphenoid"),
+                I("Sphenoid sinus", "蝶竇", "→ spheno-ethmoidal recess", "開口於蝶篩隱窩", "Sphenoid sinus anatomy"),
+                I("Carotid groove", "頸動脈溝", "internal carotid artery, cavernous sinus", "內頸動脈與海綿竇經過", "Carotid sulcus sphenoid")
+              ]),
+              I("b. Lesser wings", "小翼", "", "", "Lesser wing of sphenoid", [
+                I("Optic canal", "視神經管", "optic nerve & ophthalmic artery", "通過視神經（CN II）與眼動脈", "Optic canal skull"),
+                I("Superior orbital fissure", "眶上裂", "cleft between greater and lesser wings — oculomotor (III), trochlear (IV), abducent (VI), ophthalmic br. (CN V1) of trigeminal nerves, ophthalmic veins and sympathetic nerve fibers", "位於大翼與小翼之間 — 通過動眼、滑車、外展神經、三叉神經眼神經支（V1）、眼靜脈與交感神經纖維", "Superior orbital fissure anatomy"),
+                I("Sphenoidal crest", "蝶嵴", "formed mostly by the sharp posterior borders of the lesser wings (Moore); or a vertical ridge in the midline of the anterior surface of the sphenoid bone that articulates with the perpendicular plate of the ethmoid bone", "主要由小翼銳利後緣構成（Moore）；或指蝶骨前面正中垂直嵴，與篩骨垂直板相關節", "Sphenoidal crest anatomy")
+              ]),
+              I("c. Greater wings", "大翼", "", "", "Greater wing of sphenoid", [
+                I("Spine of sphenoid", "蝶棘", "attachment for the sphenomandibular ligament", "蝶下頜韌帶附著處", "Spine of sphenoid"),
+                I("Foramen rotundum", "圓孔", "maxillary br. of trigeminal nerve (CN V2)", "通過三叉神經上頜支（CN V2）", "Foramen rotundum sphenoid"),
+                I("Foramen ovale", "卵圓孔", "mandibular br. of trigeminal nerve (CN V3)", "通過三叉神經下頜支（CN V3）", "Foramen ovale skull"),
+                I("Foramen spinosum", "棘孔", "middle meningeal artery", "通過中腦膜動脈", "Foramen spinosum skull"),
+                I("Infratemporal crest", "顳下嵴", "", "", "Infratemporal crest sphenoid")
+              ]),
+              I("d. Pterygoid processes", "翼突", "", "", "Pterygoid processes sphenoid", [
+                I("Lateral and medial pterygoid plates", "翼突外側板與內側板", "pterygoid fossa — for the medial pterygoid", "其間形成翼窩 — 供內翼肌附著", "Pterygoid fossa plates"),
+                I("Scaphoid fossa", "舟狀窩", "at the root of the medial pterygoid plate — for the tensor veli palatini", "位於內側板根部 — 供腭帆張肌附著", "Scaphoid fossa sphenoid"),
+                I("Pterygoid hamulus", "翼鉤", "", "", "Pterygoid hamulus"),
+                I("Pterygomaxillary fissure", "翼上頜裂", "pterygopalatine fossa", "通往翼腭窩", "Pterygomaxillary fissure"),
+                I("Pterygoid canal", "翼管", "nerve and artery of pterygoid canal — communicates pterygopalatine fossa with the cranial cavity canal", "通過翼管神經與動脈 — 連通翼腭窩與顱腔", "Pterygoid canal sphenoid"),
+                I("Sphenopalatine foramen", "蝶腭孔", "superior opening in the pterygopalatine fossa leading into the nasal cavity", "翼腭窩上方通往鼻腔之開口", "Sphenopalatine foramen")
+              ])
+            ]
+          },
+          {
+            id: "ethmoid-bone",
+            en: "Viscerocranium 1. Ethmoid bone",
+            zh: "顏面骨 1. 篩骨",
+            q: "Ethmoid bone anatomy",
+            items: [
+              I("Cribriform plate", "篩板", "cribriform (olfactory) foramina — for olfactory nerves (CN I)", "篩孔（嗅孔）— 供嗅神經（CN I）通過", "Cribriform plate ethmoid"),
+              I("Anterior and posterior ethmoidal foramina", "前篩孔與後篩孔", "", "", "Ethmoidal foramina orbit"),
+              I("Crista galli", "雞冠", "for the falx cerebri", "供大腦鐮附著", "Crista galli ethmoid"),
+              I("Perpendicular plate", "垂直板", "superior part of nasal septum", "構成鼻中隔上部", "Perpendicular plate of ethmoid"),
+              I("Lateral mass", "外側塊", "", "", "Ethmoidal labyrinth anatomy", [
+                I("Ethmoidal bulla", "篩泡", "", "", "Ethmoidal bulla nasal cavity"),
+                I("Uncinate process", "鉤突", "", "", "Uncinate process of ethmoid"),
+                I("Semilunar hiatus", "半月裂孔", "", "", "Semilunar hiatus nasal"),
+                I("Ethmoidal labyrinth", "篩迷路", "ethmoid air cells — ethmoid sinuses", "篩小房 — 篩竇", "Ethmoid sinuses anatomy"),
+                I("Orbital plate", "眶板", "", "", "Orbital plate of ethmoid")
+              ]),
+              I("Superior and middle nasal conchae", "上鼻甲與中鼻甲", "", "", "Nasal conchae anatomy"),
+              I("Spheno-ethmoidal recess, superior & middle nasal meatus", "蝶篩隱窩、上鼻道與中鼻道", "", "", "Nasal meatus lateral wall")
+            ]
+          },
+          {
+            id: "mandible",
+            en: "Viscerocranium 2. Mandible",
+            zh: "顏面骨 2. 下頜骨",
+            q: "Mandible anatomy",
+            items: [
+              I("Ramus", "下頜支", "mandibular angle", "下頜角", "Ramus of mandible anatomy", [
+                I("Coronoid process", "冠狀突", "for temporalis", "供顳肌附著", "Coronoid process mandible"),
+                I("Condyloid (or condylar) process", "髁狀突", "head + neck — TM (temporomandibular) joint; pterygoid fovea — lateral pterygoid", "頭 ＋ 頸 — 形成顳下頜關節；翼肌凹 — 供外翼肌附著", "Condyloid process mandible"),
+                I("Mandibular notch", "下頜切跡", "", "", "Mandibular notch"),
+                I("Pterygoid tuberosity", "翼肌粗隆", "medial pterygoid", "供內翼肌附著", "Mandible medial surface"),
+                I("Mandibular canal (foramen)", "下頜管（下頜孔）", "inferior alveolar n. & vessels", "通過下齒槽神經與血管", "Mandibular foramen anatomy"),
+                I("Lingula", "下頜小舌", "attachment for the sphenomandibular ligament", "蝶下頜韌帶附著處", "Lingula of mandible")
+              ]),
+              I("Body", "下頜體", "alveolar arch & alveolar process — support the teeth", "齒槽弓與齒槽突 — 支撐牙齒", "Body of mandible anatomy", [
+                I("Mental protuberance", "頦隆凸", "", "", "Mental protuberance mandible"),
+                I("Mental tubercle", "頦結節", "", "", "Mental tubercle mandible"),
+                I("Mental foramen", "頦孔", "mental nerve and vessels", "通過頦神經與血管", "Mental foramen mandible"),
+                I("Mylohyoid line", "下頜舌骨線", "mylohyoid", "供下頜舌骨肌附著", "Mylohyoid line mandible"),
+                I("Mylohyoid groove", "下頜舌骨溝", "mylohyoid nerve & vessels", "供下頜舌骨神經與血管經過", "Mylohyoid groove mandible"),
+                I("Sublingual fossa", "舌下腺窩", "sublingual gland", "容納舌下腺", "Sublingual fossa mandible"),
+                I("Submandibular fossa", "下頜下腺窩", "submandibular gland", "容納下頜下腺", "Submandibular fossa mandible"),
+                I("Digastric fossa", "二腹肌窩", "digastric muscle", "供二腹肌前腹附著", "Digastric fossa mandible"),
+                I("Mental spine", "頦棘", "genioglossus & geniohyoid", "供頦舌肌與頦舌骨肌附著", "Mental spine genial tubercles")
+              ])
+            ]
+          },
+          {
+            id: "maxilla",
+            en: "Viscerocranium 3. Maxilla",
+            zh: "顏面骨 3. 上頜骨",
+            q: "Maxilla bone anatomy",
+            items: [
+              I("a. Orbital surface", "眶面", "", "", "Maxilla orbital surface", [
+                I("Infraorbital groove → canal → foramen", "眶下溝 → 眶下管 → 眶下孔", "infraorbital nerve (from CN V2) and vessels", "通過眶下神經（來自 CN V2）與血管", "Infraorbital foramen maxilla"),
+                I("Inferior orbital fissure", "眶下裂", "", "", "Inferior orbital fissure")
+              ]),
+              I("b. Infratemporal surface", "顳下面", "", "", "Maxilla infratemporal surface", [
+                I("Posterior superior alveolar foramina", "後上齒槽孔", "posterior superior alveolar nerve and vessels", "通過後上齒槽神經與血管", "Maxilla lateral view anatomy")
+              ]),
+              I("c. Nasal surface", "鼻面", "", "", "Maxilla medial nasal surface", [
+                I("Fossa for lacrimal sac → nasolacrimal groove", "淚囊窩 → 鼻淚溝", "", "", "Nasolacrimal groove maxilla"),
+                I("Piriform aperture", "梨狀孔", "the anterior nasal opening", "鼻前口", "Piriform aperture skull"),
+                I("Anterior nasal spine", "前鼻棘", "", "", "Anterior nasal spine")
+              ]),
+              I("d. Body", "上頜體", "", "", "Maxillary sinus anatomy", [
+                I("Maxillary sinus", "上頜竇", "→ middle nasal meatus (semilunar hiatus)", "開口於中鼻道（半月裂孔）", "Maxillary sinus anatomy"),
+                I("Alveolar arch & alveolar process", "齒槽弓與齒槽突", "support the teeth", "支撐牙齒", "Alveolar process maxilla"),
+                I("Palatine process", "腭突", "→ anterior part of hard palate", "構成硬腭前部", "Palatine process of maxilla"),
+                I("Incisive canals → incisive foramen (fossa)", "門齒管 → 門齒孔（門齒窩）", "", "", "Incisive foramen hard palate")
+              ])
+            ]
+          },
+          {
+            id: "other-facial-bones",
+            en: "Viscerocranium 4–8. Zygomatic, Nasal, Lacrimal, Palatine, Vomer & Inferior Nasal Concha",
+            zh: "顏面骨 4–8. 顴骨、鼻骨、淚骨、腭骨、犁骨與下鼻甲",
+            q: "Facial bones skull anatomy",
+            items: [
+              I("4. Zygomatic bone", "顴骨", "", "", "Zygomatic bone anatomy", [
+                I("Zygomatico-orbital foramen", "顴眶孔", "", "", "Zygomatic bone foramina"),
+                I("Zygomaticofacial foramen", "顴面孔", "zygomaticofacial nerve", "通過顴面神經", "Zygomaticofacial foramen"),
+                I("Zygomaticotemporal foramen", "顴顳孔", "zygomaticotemporal nerve", "通過顴顳神經", "Zygomaticotemporal foramen"),
+                I("Temporal process of zygomatic bone", "顴骨顳突", "+ zygomatic process of temporal bone → zygomatic arch", "＋ 顳骨顴突 → 構成顴弓", "Zygomatic arch")
+              ]),
+              I("5. Nasal bone", "鼻骨", "", "", "Nasal bone anatomy", [
+                I("Nasion", "鼻根點", "intersection for the frontal and nasal bones", "額骨與鼻骨之交界點", "Nasion skull")
+              ]),
+              I("6. Lacrimal bone", "淚骨", "", "", "Lacrimal bone anatomy", [
+                I("Fossa for lacrimal sac", "淚囊窩", "", "", "Lacrimal fossa orbit")
+              ]),
+              I("7. Palatine bone", "腭骨", "", "", "Palatine bone anatomy", [
+                I("Horizontal plate", "水平板", "→ posterior part of hard palate", "構成硬腭後部", "Horizontal plate palatine bone"),
+                I("Perpendicular plate", "垂直板", "lateral wall of nasal cavity; conchal crest — for inferior nasal concha", "構成鼻腔外側壁；鼻甲嵴 — 接下鼻甲", "Perpendicular plate palatine bone"),
+                I("Orbital process", "眶突", "", "", "Palatine bone orbital process"),
+                I("Sphenopalatine notch", "蝶腭切跡", "", "", "Sphenopalatine notch palatine"),
+                I("Choana", "鼻後孔", "posterior nasal aperture", "鼻腔後方開口", "Choanae skull anatomy"),
+                I("Posterior nasal spine", "後鼻棘", "", "", "Posterior nasal spine"),
+                I("Pyramidal process", "錐突", "", "", "Pyramidal process palatine bone"),
+                I("Greater palatine canal → greater palatine foramen", "大腭管 → 大腭孔", "greater palatine nerve & descending palatine vessels", "通過大腭神經與降腭血管", "Greater palatine foramen"),
+                I("Lesser palatine canal(s) → foramen (or foramina)", "小腭管 → 小腭孔", "lesser palatine nerve & vessels", "通過小腭神經與血管", "Lesser palatine foramina")
+              ]),
+              I("7(8). Vomer", "犁骨", "posteroinferior third of nasal septum", "構成鼻中隔後下 1/3", "Vomer bone anatomy"),
+              I("8(9). Inferior nasal concha", "下鼻甲", "inferior meatus", "其下方為下鼻道", "Inferior nasal concha anatomy")
+            ]
+          }
+        ]
+      },
+
+      // ==================== THE APPENDICULAR SKELETON ====================
+      {
+        id: "upper-limb",
+        division: "append",
+        divisionEn: "THE APPENDICULAR SKELETON",
+        divisionZh: "附肢骨骼",
+        code: "A",
+        en: "Bones of the Upper Limb",
+        zh: "上肢骨",
+        icon: "💪",
+        cards: [
+          {
+            id: "clavicle",
+            en: "Pectoral Girdle I. Clavicles",
+            zh: "肩帶 I. 鎖骨",
+            q: "Clavicle bone anatomy",
+            items: [
+              I("Sternal end", "胸骨端", "articulate with manubrium", "與胸骨柄形成關節", "Clavicle sternal end"),
+              I("Acromial end", "肩峰端", "articulate with acromion of scapula", "與肩胛骨肩峰形成關節", "Clavicle acromial end"),
+              I("Curvature (S shape)", "S 形彎曲", "medial 2/3 are convex anteriorly; lateral 1/3 are concave anteriorly → S shape", "內側 2/3 向前凸、外側 1/3 向前凹 → 呈 S 形", "Clavicle superior view"),
+              I("Superior surface", "上面", "smooth, lie just deep to the skin and platysma", "平滑，緊貼於皮膚與頸闊肌深面", "Clavicle superior surface"),
+              I("Inferior surface", "下面", "", "", "Clavicle inferior surface anatomy", [
+                I("Conoid tubercle", "錐狀結節", "conoid ligament of coracoclavicular ligament", "喙鎖韌帶之錐狀韌帶附著", "Conoid tubercle clavicle"),
+                I("Trapezoid line", "斜方線", "trapezoid ligament of coracoclavicular ligament", "喙鎖韌帶之斜方韌帶附著", "Trapezoid line clavicle"),
+                I("Subclavian groove", "鎖骨下肌溝", "subclavius", "鎖骨下肌附著", "Subclavian groove clavicle"),
+                I("Impression (or tuberosity) for costoclavicular ligament", "肋鎖韌帶壓跡（粗隆）", "", "", "Impression for costoclavicular ligament")
+              ])
+            ]
+          },
+          {
+            id: "scapula",
+            en: "Pectoral Girdle II. Scapulae",
+            zh: "肩帶 II. 肩胛骨",
+            q: "Scapula bone anatomy",
+            items: [
+              I("Border", "緣", "superior, medial (or vertebral), lateral (or axillary)", "上緣、內側（脊柱）緣、外側（腋）緣", "Scapula borders anatomy", [
+                I("Suprascapular notch", "肩胛上切跡", "superior transverse scapular ligament — suprascapular nerve", "上方架有肩胛上橫韌帶 — 孔內通過肩胛上神經", "Suprascapular notch anatomy")
+              ]),
+              I("Angle", "角", "lateral, superior, inferior", "外側角、上角、下角", "Scapula angles anatomy"),
+              I("Costal surface", "肋面（前面）", "subscapular fossa — subscapularis", "肩胛下窩 — 肩胛下肌附著", "Scapula anterior costal surface"),
+              I("Posterior surface", "背面", "infraspinous and supraspinous fossae — infraspinatus and supraspinatus", "棘下窩與棘上窩 — 棘下肌與棘上肌附著", "Scapula posterior surface anatomy", [
+                I("Spine →→ acromion – acromial angle", "肩胛棘 → 肩峰 — 肩峰角", "", "", "Spine of scapula acromion"),
+                I("Deltoid tubercle", "三角肌結節", "deltoid", "三角肌附著", "Spine of scapula deltoid tubercle")
+              ]),
+              I("Lateral surface", "外側面", "head and neck", "頭與頸", "Scapula lateral view anatomy", [
+                I("Glenoid cavity", "關節盂", "articulates with humerus → glenohumeral (or shoulder) joint", "與肱骨頭形成盂肱關節（肩關節）", "Glenoid cavity scapula"),
+                I("Supraglenoid & infraglenoid tubercles", "盂上結節與盂下結節", "biceps brachii & triceps brachii", "分別附著肱二頭肌長頭與肱三頭肌長頭", "Supraglenoid infraglenoid tubercle")
+              ]),
+              I("Coracoid process", "喙突", "coracoacromial & coracoclavicular ligaments, biceps brachii attachment", "喙肩韌帶、喙鎖韌帶與肱二頭肌短頭附著", "Coracoid process scapula")
+            ]
+          },
+          {
+            id: "humerus",
+            en: "Arm — Humerus",
+            zh: "上臂 — 肱骨",
+            subtitleEn: "the largest bone in the upper limb",
+            subtitleZh: "上肢最大的骨骼",
+            q: "Humerus bone anatomy",
+            items: [
+              I("i.) Proximal end", "近端", "", "", "Proximal humerus anatomy", [
+                I("Head & anatomical neck", "肱骨頭與解剖頸", "", "", "Head anatomical neck humerus"),
+                I("Greater and lesser tubercles", "大結節與小結節", "", "", "Greater lesser tubercle humerus"),
+                I("Intertubercular (or bicipital) groove", "結節間溝（二頭肌溝）", "tendon of long head of biceps brachii", "容納肱二頭肌長頭肌腱", "Intertubercular sulcus humerus"),
+                I("Surgical neck", "外科頸", "a common site of fracture", "常見骨折部位", "Surgical neck of humerus")
+              ]),
+              I("ii.) Shaft", "骨幹", "", "", "Humerus shaft posterior view", [
+                I("Deltoid tuberosity", "三角肌粗隆", "deltoid", "三角肌附著", "Deltoid tuberosity humerus"),
+                I("Radial (or spiral) groove", "橈神經溝（螺旋溝）", "radial nerve and profunda brachii artery (or deep brachial artery)", "橈神經與肱深動脈經過", "Radial groove humerus")
+              ]),
+              I("iii.) Distal end", "遠端", "", "", "Distal humerus anatomy", [
+                I("Condyle", "肱骨髁", "articular surface [capitulum & trochlea] + coronoid, radial, olecranon fossae", "關節面（小頭與滑車）＋ 冠狀窩、橈骨窩、鷹嘴窩", "Humerus distal condyle"),
+                I("Medial & lateral supra(epi)condylar ridges", "內側與外側髁上嵴", "", "", "Supracondylar ridges humerus"),
+                I("Medial epicondyle", "內上髁", "attachment for flexors — groove for ulnar nerve", "前臂屈肌共同附著處 — 後方有尺神經溝", "Medial epicondyle humerus"),
+                I("Lateral epicondyle", "外上髁", "attachment for extensors and anconeus", "前臂伸肌與肘肌附著處", "Lateral epicondyle humerus"),
+                I("Trochlea", "肱骨滑車", "articulates with trochlear notch of ulna", "與尺骨滑車切跡形成關節", "Trochlea of humerus"),
+                I("Capitulum", "肱骨小頭", "articulates with head of radius", "與橈骨頭形成關節", "Capitulum of humerus"),
+                I("Olecranon fossa", "鷹嘴窩", "accommodates olecranon process of ulna", "伸肘時容納尺骨鷹嘴", "Olecranon fossa humerus"),
+                I("Coronoid fossa", "冠狀窩", "receives coronoid process of ulna", "屈肘時容納尺骨冠狀突", "Coronoid fossa humerus"),
+                I("Radial fossa", "橈骨窩", "accommodates radial head", "屈肘時容納橈骨頭", "Radial fossa humerus")
+              ])
+            ]
+          },
+          {
+            id: "forearm",
+            en: "Forearm — Ulna & Radius",
+            zh: "前臂 — 尺骨與橈骨",
+            q: "Radius and ulna bone anatomy",
+            items: [
+              I("I. Ulna", "尺骨", "the stabilizing bone of the forearm, the medial and longer bone of the forearm bones", "前臂穩定骨，位於內側且較長", "Ulna bone anatomy", [
+                I("Proximal ulna", "近端", "olecranon and coronoid process; trochlear notch; radial notch (articulates with radial head); ulnar tuberosity (brachialis)", "鷹嘴與冠狀突；滑車切跡；橈骨切跡（與橈骨頭相關節）；尺骨粗隆（肱肌附著）", "Proximal ulna olecranon anatomy"),
+                I("Body of ulna", "骨體", "supinator crest and supinator fossa (supinator); interosseous border of ulna", "旋後肌嵴與旋後肌窩（旋後肌附著）；尺骨骨間緣", "Ulna supinator crest"),
+                I("Distal ulna", "遠端", "head of ulna; styloid process", "尺骨頭；莖突", "Distal ulna styloid process")
+              ]),
+              I("II. Radius", "橈骨", "", "", "Radius bone anatomy", [
+                I("Proximal radius", "近端", "head (rotation for pronation and supination); neck; radial tuberosity (biceps brachii)", "橈骨頭（旋轉執行旋前與旋後）；橈骨頸；橈骨粗隆（肱二頭肌附著）", "Proximal radius radial tuberosity"),
+                I("Body of radius", "骨體", "interosseous border of the radius", "橈骨骨間緣", "Radius interosseous border"),
+                I("Distal radius", "遠端", "ulnar notch (articulates with head of ulna); styloid process; dorsal tubercle of radius; grooves for extensor carpi radialis longus & brevis, extensor pollicis longus, extensor digitorum & extensor indicis", "尺骨切跡（與尺骨頭相關節）；莖突；橈骨背側結節（Lister 結節）；橈側伸腕長短肌溝、伸拇長肌溝、伸指肌與伸食指肌溝", "Distal radius dorsal tubercle anatomy")
+              ])
+            ]
+          },
+          {
+            id: "hand",
+            en: "Hand — Carpus, Metacarpus & Phalanges",
+            zh: "手骨 — 腕骨、掌骨與指骨",
+            q: "Human hand bones anatomy",
+            items: [
+              I("I. Carpus (or wrist)", "腕骨", "8 carpal bones", "共 8 塊腕骨", "Carpal bones anatomy", [
+                I("Proximal row", "近端排", "scaphoid (the most frequently fractured carpal bone, scaphoid tubercle), lunate, triquetrum, pisiform", "舟狀骨（最常骨折之腕骨，具舟狀骨結節）、月狀骨、三角骨、豆狀骨", "Scaphoid lunate triquetrum pisiform"),
+                I("Distal row", "遠端排", "trapezium (tubercle of trapezium), trapezoid, capitate (the largest bone in the carpus), hamate (hook of hamate)", "大多角骨（大多角骨結節）、小多角骨、頭狀骨（腕骨中最大）、鉤狀骨（鉤狀骨鉤）", "Trapezium trapezoid capitate hamate")
+              ]),
+              I("II. Metacarpus", "掌骨", "bones of the palm — 5 metacarpals: base, shaft (body) and head; styloid process on the base of the 3rd metacarpal bone", "手掌骨骼 — 5 塊掌骨：底、體、頭；第 3 掌骨底具莖突", "Metacarpal bones anatomy"),
+              I("III. Phalanges", "指骨", "proximal, middle and distal rows except for the thumb — 14 phalanges: base, body and head", "近節、中節與遠節（拇指無中節）— 共 14 塊指骨：底、體、頭", "Phalanges of the hand anatomy")
+            ]
+          }
+        ]
+      },
+      {
+        id: "pelvis",
+        division: "append",
+        divisionEn: "THE APPENDICULAR SKELETON",
+        divisionZh: "附肢骨骼",
+        code: "B",
+        en: "The Pelvis",
+        zh: "骨盆",
+        icon: "🦴",
+        cards: [
+          {
+            id: "pelvis-overview",
+            en: "Bony Pelvis & Pelvic Apertures",
+            zh: "骨性骨盆與骨盆口",
+            q: "Human pelvis anatomy",
+            items: [
+              I("Bony pelvis", "骨性骨盆", "hip, sacrum & coccyx", "髖骨、薦骨與尾骨", "Pelvis anatomy"),
+              I("Pelvic girdle", "骨盆帶", "3 bones — 2 hip bones joined at the pubic symphysis + sacrum", "3 塊骨 — 2 塊髖骨於恥骨聯合相接 ＋ 薦骨", "Pelvic girdle anatomy"),
+              I("Pelvic inlet (or superior pelvic aperture)", "骨盆入口（骨盆上口）", "pelvic brim: promontory and ala of the sacrum → [arcuate line → pecten pubis → pubic crest (= linea terminalis)] → pubic symphysis", "骨盆緣：薦骨岬與薦骨翼 →［弓狀線 → 恥骨梳 → 恥骨嵴（合稱界線 linea terminalis）］→ 恥骨聯合", "Pelvic inlet linea terminalis anatomy"),
+              I("Pelvic outlet (or inferior pelvic aperture)", "骨盆出口（骨盆下口）", "pubic arch → inferior rami of pubis → ischial tuberosities → sacrotuberous ligaments → tip of coccyx", "恥骨弓 → 恥骨下支 → 坐骨粗隆 → 薦骨粗隆韌帶 → 尾骨尖", "Pelvic outlet anatomy"),
+              I("Greater pelvis (false pelvis, pelvis major)", "大骨盆（假骨盆）", "superior to the pelvic brim — occupied by abdominal viscera", "位於骨盆緣上方 — 容納腹腔臟器", "Greater and lesser pelvis anatomy"),
+              I("Lesser pelvis (true pelvis, pelvis minor)", "小骨盆（真骨盆）", "between the pelvic inlet and outlet — include the true pelvic cavity and deep parts of the perineum", "位於骨盆入口與出口之間 — 包含真骨盆腔與會陰深部", "True pelvis lesser pelvis anatomy")
+            ]
+          },
+          {
+            id: "hip-bone",
+            en: "Hip Bone (Coxal Bone) — Ilium, Ischium & Pubis",
+            zh: "髖骨 — 髂骨、坐骨與恥骨",
+            subtitleEn: "ilium, ischium, and pubis united by a triradiate cartilage at the acetabulum",
+            subtitleZh: "由髂骨、坐骨與恥骨於髖臼處藉 Y 形（三輻射）軟骨融合而成",
+            q: "Hip bone coxal bone anatomy",
+            items: [
+              I("Acetabulum", "髖臼", "acetabular notch and fossa; lunate surface", "髖臼切跡與髖臼窩；月狀面", "Acetabulum hip bone anatomy"),
+              I("Obturator foramen", "閉孔", "", "", "Obturator foramen hip bone"),
+              I("I. Ilium", "髂骨", "", "", "Ilium bone anatomy", [
+                I("Body and ala (wing)", "髂骨體與髂骨翼", "", "", "Ilium wing body"),
+                I("Iliac fossa", "髂窩", "iliacus", "髂肌附著", "Iliac fossa"),
+                I("Sacropelvic surface of ilium", "髂骨薦骨盆面", "auricular surface (sacroiliac joint); iliac tuberosity", "耳狀面（構成薦髂關節）；髂粗隆", "Ilium auricular surface"),
+                I("Iliac crest", "髂嵴", "tubercle of the iliac crest (or iliac tubercle) — iliotibial tract; anterior and posterior superior iliac spines; anterior and posterior inferior iliac spines", "髂嵴結節（髂脛束附著）；髂前上棘與髂後上棘（ASIS/PSIS）；髂前下棘與髂後下棘（AIIS/PIIS）", "Iliac crest iliac spines"),
+                I("Gluteal surface", "臀面", "posterior, anterior and inferior gluteal lines", "後臀線、前臀線與下臀線", "Gluteal lines ilium"),
+                I("Greater sciatic notch", "坐骨大切跡", "greater sciatic foramen", "構成坐骨大孔", "Greater sciatic notch"),
+                I("Arcuate line", "弓狀線", "", "", "Arcuate line of ilium")
+              ]),
+              I("II. Ischium", "坐骨", "", "", "Ischium bone anatomy", [
+                I("Body", "坐骨體", "", "", "Ischium anatomy", [
+                  I("Ischial spine", "坐骨棘", "→ sacrospinous ligament", "薦棘韌帶附著", "Ischial spine"),
+                  I("Lesser sciatic notch", "坐骨小切跡", "lesser sciatic foramen", "構成坐骨小孔", "Lesser sciatic notch"),
+                  I("Ischial tuberosity", "坐骨粗隆", "→ sacrotuberous ligament", "薦骨粗隆韌帶附著", "Ischial tuberosity")
+                ]),
+                I("Ramus", "坐骨支", "with inferior ramus of pubis → ischiopubic ramus — obturator foramen", "與恥骨下支共同形成坐骨恥骨支 — 圍成閉孔", "Ischiopubic ramus")
+              ]),
+              I("III. Pubis", "恥骨", "", "", "Pubis bone anatomy", [
+                I("Superior and inferior rami", "恥骨上支與下支", "", "", "Pubic rami anatomy"),
+                I("Body", "恥骨體", "", "", "Body of pubis anatomy", [
+                  I("Pubic crest", "恥骨嵴", "rectus abdominis", "腹直肌附著", "Pubic crest"),
+                  I("Pubic tubercle", "恥骨結節", "inguinal ligament", "腹股溝韌帶附著", "Pubic tubercle"),
+                  I("Pecten pubis (or pectineal line of pubis)", "恥骨梳", "", "", "Pecten pubis anatomy"),
+                  I("Iliopubic eminence", "髂恥隆起", "", "", "Iliopubic eminence"),
+                  I("Obturator groove", "閉孔溝", "for obturator nerve & vessels", "供閉孔神經與血管通過", "Obturator groove pubis")
+                ]),
+                I("Pubic symphysis", "恥骨聯合", "fibrocartilage", "由纖維軟骨構成", "Pubic symphysis anatomy"),
+                I("Pubic arch", "恥骨弓", "formed by ischiopubic rami — subpubic angle", "由兩側坐骨恥骨支構成 — 夾角為恥骨下角", "Pubic arch subpubic angle")
+              ])
+            ]
+          }
+        ]
+      },
+      {
+        id: "lower-limb",
+        division: "append",
+        divisionEn: "THE APPENDICULAR SKELETON",
+        divisionZh: "附肢骨骼",
+        code: "C",
+        en: "Bones of the Lower Limb",
+        zh: "下肢骨",
+        icon: "🦵",
+        cards: [
+          {
+            id: "femur",
+            en: "Thigh — Femur",
+            zh: "大腿 — 股骨",
+            subtitleEn: "the largest bone in the body",
+            subtitleZh: "人體最大的骨骼",
+            q: "Femur bone anatomy",
+            items: [
+              I("i) Proximal end", "近端", "", "", "Proximal femur anatomy", [
+                I("a. Head", "股骨頭", "fovea (pit) for ligament of head (fovea capitis) — ligament of head of femur", "股骨頭凹 — 股骨頭韌帶附著", "Fovea capitis femur"),
+                I("b. Neck", "股骨頸", "angle of inclination — 126° (115–140°, more in ♂ and less in ♀)", "傾斜角（頸幹角）— 平均 126°（115–140°，男性較大、女性較小）", "Femur angle of inclination"),
+                I("c. Greater trochanter", "大轉子", "", "", "Greater trochanter femur"),
+                I("d. Lesser trochanter", "小轉子", "iliopsoas", "髂腰肌附著", "Lesser trochanter femur"),
+                I("Intertrochanteric line", "轉子間線", "", "", "Intertrochanteric line femur"),
+                I("Intertrochanteric crest", "轉子間嵴", "quadrate tubercle — quadratus femoris", "具股方肌結節 — 股方肌附著", "Intertrochanteric crest quadrate tubercle"),
+                I("Trochanteric fossa", "轉子窩", "obturator externus & internus", "閉孔外肌與閉孔內肌附著", "Trochanteric fossa femur"),
+                I("Torsion angle", "扭轉角（前傾角）", "7° in male and 12° in female", "男性約 7°，女性約 12°", "Femoral anteversion torsion angle")
+              ]),
+              I("ii) Shaft", "骨幹", "", "", "Femur posterior view linea aspera", [
+                I("Linea aspera", "粗線", "medial & lateral lips — med. & lat. supracondylar lines", "內側唇與外側唇 — 向下延續為內、外側髁上線", "Linea aspera femur"),
+                I("Gluteal tuberosity", "臀肌粗隆", "part of gluteus maximus", "臀大肌部分肌纖維附著", "Gluteal tuberosity femur"),
+                I("Spiral line", "螺旋線", "continuous with intertrochanteric line", "向上與轉子間線相續", "Spiral line femur"),
+                I("Pectineal line of femur", "股骨恥骨肌線", "pectineus", "恥骨肌附著", "Pectineal line of femur")
+              ]),
+              I("iii) Distal end", "遠端", "", "", "Distal femur anatomy", [
+                I("Medial and lateral condyles", "內側髁與外側髁", "articulate with tibial condyles → knee joint; intercondylar fossa (notch)", "與脛骨髁形成膝關節；兩髁間為髁間窩（髁間切跡）", "Condyles of femur intercondylar fossa"),
+                I("Medial and lateral epicondyles", "內上髁與外上髁", "medial epicondyle → adductor tubercle (hamstring part of adductor magnus)", "內上髁上方具內收肌結節（大內收肌膕繩肌部附著）", "Adductor tubercle femur"),
+                I("Popliteal & patellar surface", "膕面與髕面", "", "", "Patellar surface femur")
+              ])
+            ]
+          },
+          {
+            id: "patella",
+            en: "Knee — Patella",
+            zh: "膝 — 髕骨",
+            subtitleEn: "the largest sesamoid bone",
+            subtitleZh: "人體最大的籽骨",
+            q: "Patella bone anatomy",
+            items: [
+              I("Base and apex", "髕骨底與髕骨尖", "", "", "Patella anterior view"),
+              I("Medial and lateral articular facets for femur", "與股骨相接之內側與外側關節面", "", "", "Patella posterior surface facets")
+            ]
+          },
+          {
+            id: "leg",
+            en: "Leg — Tibia & Fibula",
+            zh: "小腿 — 脛骨與腓骨",
+            q: "Tibia and fibula anatomy",
+            items: [
+              I("I. Tibia", "脛骨", "the second largest bone in the body", "人體第二大的骨骼", "Tibia bone anatomy", [
+                I("i.) Proximal end", "近端", "medial and lateral condyles; tibial plateau; intercondylar eminence (formed by two intercondylar tubercles); tibial tuberosity (patellar ligament); anterolateral tibial (or Gerdy) tubercle (iliotibial tract); fibular articular facet", "內、外側髁；脛骨平台；髁間隆起（由兩個髁間結節構成）；脛骨粗隆（髕韌帶附著）；前外側脛骨結節／Gerdy 結節（髂脛束附著）；腓骨關節面", "Proximal tibia tibial plateau anatomy"),
+                I("ii) Body", "骨體", "3 surfaces: medial, lateral (or interosseous) and posterior; 3 borders: anterior, medial & interosseous borders; soleal line (soleus); nutrient foramen", "3 個面：內側面、外側（骨間）面與後面；3 個緣：前緣、內側緣與骨間緣；比目魚肌線（比目魚肌附著）；滋養孔", "Tibia posterior soleal line"),
+                I("iii) Lower end", "下端", "medial malleolus; fibular notch; groove for tibialis posterior", "內踝；腓骨切跡；脛後肌溝", "Distal tibia medial malleolus")
+              ]),
+              I("II. Fibula", "腓骨", "serves mainly for muscle attachment, has no function in weight-bearing", "主要供肌肉附著，無承重功能", "Fibula bone anatomy", [
+                I("i) Proximal end", "近端", "apex, head, neck", "腓骨頭尖、腓骨頭、腓骨頸", "Proximal fibula head apex"),
+                I("ii) Body", "骨體", "", "", "Fibula shaft anatomy"),
+                I("iii) Distal end", "遠端", "lateral malleolus; malleolar fossa (posterior talofibular ligament); groove for fibularis longus and brevis", "外踝；外踝窩（後距腓韌帶附著）；腓骨長肌與腓骨短肌溝", "Lateral malleolus fibula anatomy")
+              ])
+            ]
+          },
+          {
+            id: "foot",
+            en: "Foot — Tarsus, Metatarsus & Phalanges",
+            zh: "足骨 — 跗骨、蹠骨與趾骨",
+            q: "Human foot bones anatomy",
+            items: [
+              I("I. Tarsus", "跗骨", "7 bones", "共 7 塊跗骨", "Tarsal bones foot anatomy", [
+                I("i) Calcaneus", "跟骨", "the largest and strongest bone of the foot", "足部最大且最堅固的骨骼", "Calcaneus bone anatomy", [
+                  I("Sustentaculum tali (talar shelf)", "載距突", "plantar calcaneonavicular (spring) ligament; groove for tendon of flexor hallucis longus m.", "足底跟舟韌帶（彈簧韌帶）附著；下方有屈拇長肌肌腱溝", "Sustentaculum tali calcaneus"),
+                  I("Calcaneal tuberosity", "跟骨粗隆", "heel — medial tubercle (only structure contacts the ground during standing), lateral & anterior tubercles", "足跟 — 內側結節（站立時唯一接觸地面之構造）、外側結節與前結節", "Calcaneal tuberosity anatomy"),
+                  I("Fibular trochlea", "腓骨滑車", "", "", "Fibular trochlea calcaneus"),
+                  I("Calcaneal sulcus", "跟骨溝", "", "", "Calcaneal sulcus anatomy")
+                ]),
+                I("ii) Talus", "距骨", "only bone articulates with the leg bones, has no muscular or tendinous attachments", "唯一與小腿骨形成關節的足骨，無任何肌肉或肌腱附著", "Talus bone anatomy", [
+                  I("Head, neck, body — trochlea", "距骨頭、頸、體 — 距骨滑車", "", "", "Trochlea of talus"),
+                  I("Medial and lateral tubercles", "內側結節與外側結節", "groove for tendon of flexor hallucis longus", "其間有屈拇長肌肌腱溝", "Talus posterior process tubercles"),
+                  I("Talar sulcus", "距骨溝", "+ calcaneal sulcus = tarsal sinus", "＋ 跟骨溝 ＝ 跗骨竇（tarsal sinus）", "Sinus tarsi talus calcaneus")
+                ]),
+                I("iii) Navicular bone", "足舟骨", "navicular tuberosity — tibialis posterior", "舟骨粗隆 — 脛後肌附著", "Navicular bone foot anatomy"),
+                I("iv) Cuboid bone", "骰骨", "tuberosity of the cuboid; groove for tendon of fibularis longus", "骰骨粗隆；腓骨長肌肌腱溝", "Cuboid bone foot anatomy"),
+                I("v) 3 Cuneiform bones", "3 塊楔骨", "medial (largest), intermediate (smallest), and lateral", "內側楔骨（最大）、中間楔骨（最小）、外側楔骨", "Cuneiform bones foot anatomy")
+              ]),
+              I("II. Metatarsus", "蹠骨", "5 metatarsal bones — base (proximal end), body, and head (distal end)", "5 塊蹠骨 — 底（近端）、體、頭（遠端）", "Metatarsal bones foot anatomy", [
+                I("First metatarsal bone", "第 1 蹠骨", "the strongest — tuberosity of 1st metatarsal (fibularis longus); 2 sesamoid bones (bear the weight of the body)", "最粗壯 — 第 1 蹠骨粗隆（腓骨長肌附著）；下方有 2 塊籽骨（承受體重）", "First metatarsal sesamoid bones"),
+                I("Second (secondary) metatarsal bone", "第 2 蹠骨", "the longest", "最長", "Second metatarsal bone"),
+                I("Tuberosity of the fifth metatarsal bone", "第 5 蹠骨粗隆", "fibularis brevis", "腓骨短肌附著", "Fifth metatarsal tuberosity")
+              ]),
+              I("III. Phalanges", "趾骨", "14 phalanges — proximal, middle, and distal row (except 1st toe); base, body, and head", "共 14 塊趾骨 — 近節、中節與遠節（第 1 趾無中節）；底、體、頭", "Phalanges of the foot anatomy")
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==================== STATE & DOM ====================
+    let quizMode = "all"; // 'all' | 'hide-zh' | 'hide-en'
+    let searchTerm = "";
+    let allCollapsed = false;
+    let activeRowEl = null;
+    const imageCache = new Map();
+
+    const sidebarNav = document.getElementById("sidebarNav");
+    const mainContent = document.getElementById("mainContent");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const printBtn = document.getElementById("printBtn");
+    const menuBtn = document.getElementById("menuBtn");
+    const backdrop = document.getElementById("backdrop");
+    const quizHint = document.getElementById("quizHint");
+
+    // Drawer elements
+    const imageDrawer = document.getElementById("imageDrawer");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const drawerEn = document.getElementById("drawerEn");
+    const drawerZh = document.getElementById("drawerZh");
+    const drawerContext = document.getElementById("drawerContext");
+    const drawerNoteBox = document.getElementById("drawerNoteBox");
+    const drawerSearchForm = document.getElementById("drawerSearchForm");
+    const drawerQueryInput = document.getElementById("drawerQueryInput");
+    const imgStage = document.getElementById("imgStage");
+    const imgCaption = document.getElementById("imgCaption");
+    const thumbStrip = document.getElementById("thumbStrip");
+    const googleFallbackLink = document.getElementById("googleFallbackLink");
+    const commonsLink = document.getElementById("commonsLink");
+
+    // ==================== ESCAPE HTML ====================
+    function esc(str = "") {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== FILTER LOGIC ====================
+    function itemMatches(item, q) {
+      const hay = `${item.en} ${item.zh} ${item.nEn} ${item.nZh}`.toLowerCase();
+      if (hay.includes(q)) return true;
+      if (item.c && item.c.length) {
+        return item.c.some(child => itemMatches(child, q));
+      }
+      return false;
+    }
+
+    function filterItems(items, q) {
+      if (!q) return items;
+      const out = [];
+      for (const item of items) {
+        const hay = `${item.en} ${item.zh} ${item.nEn} ${item.nZh}`.toLowerCase();
+        if (hay.includes(q)) {
+          out.push(item); // Show full subtree if parent matches
+        } else if (item.c && item.c.length) {
+          const matchedChildren = filterItems(item.c, q);
+          if (matchedChildren.length) {
+            out.push({ ...item, c: matchedChildren });
+          }
+        }
+      }
+      return out;
+    }
+
+    // ==================== RENDER SIDEBAR ====================
+    function renderSidebar() {
+      let html = "";
+      let lastDiv = "";
+      for (const sec of SKELETON_DATA) {
+        if (sec.division !== lastDiv) {
+          html += `<div class="nav-group-label ${sec.division}">● ${sec.divisionZh} ${sec.divisionEn}</div>`;
+          lastDiv = sec.division;
+        }
+        html += `
+          <a href="#sec-${sec.id}" class="nav-link" data-sec="${sec.id}">
+            <span>${sec.icon} ${sec.zh} <small style="color:var(--text-muted);font-weight:400;">${sec.en}</small></span>
+          </a>
+          <div class="nav-sub">
+            ${sec.cards.map(c => `<a href="#card-${c.id}" class="nav-pill">${c.zh.replace(/^.*?\.\s*/, "").split("—")[0].trim()}</a>`).join("")}
+          </div>
+        `;
+      }
+      sidebarNav.innerHTML = html;
+
+      sidebarNav.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => {
+          document.body.classList.remove("sidebar-open");
+        });
+      });
+    }
+
+    // ==================== RENDER CONTENT ====================
+    function renderItemsTree(items, contextLabel, fallbackBoneQuery) {
+      if (!items || !items.length) return "";
+      let html = `<ul class="item-list">`;
+      for (const item of items) {
+        const query = item.q || `${item.en.replace(/^[a-z0-9ivx]+\.\)\s*|^[a-z0-9ivx]+\)\s*|^[a-z0-9]+\.\s*/i, "")} ${fallbackBoneQuery}`;
+        const hasNote = item.nEn || item.nZh;
+        html += `
+          <li class="anatomy-item">
+            <div class="item-row"
+                 data-en="${esc(item.en)}"
+                 data-zh="${esc(item.zh)}"
+                 data-nen="${esc(item.nEn)}"
+                 data-nzh="${esc(item.nZh)}"
+                 data-context="${esc(contextLabel)}"
+                 data-query="${esc(query)}">
+              <div class="item-main">
+                <div class="term-line">
+                  <span class="term-en en-text">${esc(item.en)}</span>
+                  <span class="term-zh zh-text">${esc(item.zh)}</span>
+                </div>
+                ${hasNote ? `
+                  <div class="note-line">
+                    ${item.nEn ? `<span class="note-badge en-text">${esc(item.nEn)}</span>` : ""}
+                    ${item.nZh ? `<span class="note-badge zh-text">${esc(item.nZh)}</span>` : ""}
+                  </div>
+                ` : ""}
+              </div>
+              <span class="row-cam" title="點擊查看解剖圖譜">🖼️</span>
+            </div>
+            ${renderItemsTree(item.c, `${contextLabel} › ${item.en}`, fallbackBoneQuery)}
+          </li>
+        `;
+      }
+      html += `</ul>`;
+      return html;
+    }
+
+    function renderMain() {
+      const q = searchTerm.trim().toLowerCase();
+      let html = "";
+      let lastDiv = "";
+      let totalMatchedCards = 0;
+
+      for (const sec of SKELETON_DATA) {
+        const filteredCards = [];
+        for (const card of sec.cards) {
+          const cardHay = `${card.en} ${card.zh} ${card.subtitleEn || ""} ${card.subtitleZh || ""}`.toLowerCase();
+          if (!q || cardHay.includes(q)) {
+            filteredCards.push(card);
+          } else {
+            const matchedItems = filterItems(card.items, q);
+            if (matchedItems.length) {
+              filteredCards.push({ ...card, items: matchedItems });
+            }
+          }
+        }
+        if (!filteredCards.length) continue;
+        totalMatchedCards += filteredCards.length;
+
+        if (sec.division !== lastDiv) {
+          html += `
+            <div class="division-banner ${sec.division}">
+              <h2>${sec.divisionEn} — ${sec.divisionZh}</h2>
+              <span>Skeleton Keywords for M (2026)</span>
+            </div>
+          `;
+          lastDiv = sec.division;
+        }
+
+        html += `
+          <section class="chapter-section" id="sec-${sec.id}">
+            <div class="chapter-header">
+              <span class="chapter-tag ${sec.division}-tag">${sec.code}</span>
+              <h3><span class="en-text">${esc(sec.en)}</span> <span class="zh-text" style="color:var(--primary);font-weight:600;margin-left:6px;">${esc(sec.zh)}</span></h3>
+            </div>
+            <div class="cards-grid">
+        `;
+
+        for (const card of filteredCards) {
+          const contextLabel = `${sec.zh} (${sec.en}) › ${card.zh}`;
+          html += `
+            <article class="bone-card ${allCollapsed && !q ? "collapsed" : ""}" id="card-${card.id}">
+              <div class="bone-card-header">
+                <div>
+                  <div class="bone-card-title">
+                    <span class="en-text">${esc(card.en)}</span>
+                    <span class="zh-text">${esc(card.zh)}</span>
+                  </div>
+                  ${(card.subtitleEn || card.subtitleZh) ? `
+                    <div class="bone-card-subtitle">
+                      ${card.subtitleEn ? `<span class="en-text">${esc(card.subtitleEn)}</span>` : ""}
+                      ${card.subtitleZh ? ` <span class="zh-text">（${esc(card.subtitleZh)}）</span>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="img-trigger-btn"
+                          data-en="${esc(card.en)}"
+                          data-zh="${esc(card.zh)}"
+                          data-nen="${esc(card.subtitleEn || "")}"
+                          data-nzh="${esc(card.subtitleZh || "")}"
+                          data-context="${esc(sec.zh + " (" + sec.en + ")")}"
+                          data-query="${esc(card.q || card.en + " anatomy")}">
+                    🖼️ 解剖圖
+                  </button>
+                  <span class="chevron">▼</span>
+                </div>
+              </div>
+              <div class="bone-card-body">
+                ${renderItemsTree(card.items, contextLabel, card.q || card.en)}
+              </div>
+            </article>
+          `;
+        }
+
+        html += `</div></section>`;
+      }
+
+      if (!totalMatchedCards) {
+        html = `
+          <div class="empty-state">
+            <div style="font-size:32px;margin-bottom:8px;">🔎</div>
+            <div>找不到符合「<strong>${esc(searchTerm)}</strong>」的骨骼或解剖構造。</div>
+            <button class="btn" style="margin-top:12px;" onclick="clearSearch()">清除搜尋條件</button>
+          </div>
+        `;
+      }
+
+      mainContent.innerHTML = html;
+      bindContentEvents();
+      setupScrollSpy();
+    }
+
+    // ==================== INTERACTIONS ====================
+    function bindContentEvents() {
+      // Collapse / Expand individual card
+      mainContent.querySelectorAll(".bone-card-header").forEach(header => {
+        header.addEventListener("click", (e) => {
+          if (e.target.closest(".img-trigger-btn")) return;
+          if (handleQuizMaskClick(e)) return;
+          header.closest(".bone-card").classList.toggle("collapsed");
+        });
+      });
+
+      // Card-level anatomy diagram button
+      mainContent.querySelectorAll(".img-trigger-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openImageDrawer({
+            en: btn.dataset.en,
+            zh: btn.dataset.zh,
+            nEn: btn.dataset.nen,
+            nZh: btn.dataset.nzh,
+            context: btn.dataset.context,
+            query: btn.dataset.query
+          });
+        });
+      });
+
+      // Landmark item row click
+      mainContent.querySelectorAll(".item-row").forEach(row => {
+        row.addEventListener("click", (e) => {
+          if (handleQuizMaskClick(e)) return;
+          if (activeRowEl) activeRowEl.classList.remove("selected-row");
+          activeRowEl = row;
+          row.classList.add("selected-row");
+
+          openImageDrawer({
+            en: row.dataset.en,
+            zh: row.dataset.zh,
+            nEn: row.dataset.nen,
+            nZh: row.dataset.nzh,
+            context: row.dataset.context,
+            query: row.dataset.query
+          });
+        });
+      });
+    }
+
+    // Allows clicking masked text in Quiz mode to peek/reveal without opening the drawer
+    function handleQuizMaskClick(e) {
+      if (quizMode === "hide-zh") {
+        const zhEl = e.target.closest(".zh-text");
+        if (zhEl) {
+          e.stopPropagation();
+          zhEl.classList.toggle("revealed");
+          return true;
+        }
+      } else if (quizMode === "hide-en") {
+        const enEl = e.target.closest(".en-text");
+        if (enEl) {
+          e.stopPropagation();
+          enEl.classList.toggle("revealed");
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // ==================== WIKIMEDIA COMMONS API ====================
+    function openImageDrawer({ en, zh, nEn, nZh, context, query }) {
+      drawerEn.textContent = en;
+      drawerZh.textContent = zh;
+      drawerContext.textContent = context || "";
+
+      if (nEn || nZh) {
+        drawerNoteBox.style.display = "block";
+        drawerNoteBox.innerHTML = `
+          ${nEn ? `<div style="font-weight:500;color:#0f172a;">${esc(nEn)}</div>` : ""}
+          ${nZh ? `<div style="color:#334155;margin-top:3px;">${esc(nZh)}</div>` : ""}
+        `;
+      } else {
+        drawerNoteBox.style.display = "none";
+      }
+
+      const cleanQuery = query.replace(/\s+/g, " ").trim();
+      drawerQueryInput.value = cleanQuery;
+      document.body.classList.add("drawer-open");
+      imageDrawer.setAttribute("aria-hidden", "false");
+
+      fetchWikimediaImages(cleanQuery);
+    }
+
+    function closeImageDrawer() {
+      document.body.classList.remove("drawer-open");
+      imageDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    function updateFallbackLinks(query) {
+      const googleQuery = `${query} anatomy`;
+      googleFallbackLink.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(googleQuery)}`;
+      googleFallbackLink.textContent = `🔎 在 Google 圖片搜尋「${query}」`;
+      commonsLink.href = `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(query)}&title=Special:MediaSearch&type=image`;
+    }
+
+    async function queryCommonsAPI(searchStr) {
+      const params = new URLSearchParams({
+        action: "query",
+        generator: "search",
+        gsrnamespace: "6",
+        gsrsearch: searchStr,
+        gsrlimit: "14",
+        prop: "imageinfo",
+        iiprop: "url|extmetadata|mime",
+        iiurlwidth: "800",
+        format: "json",
+        origin: "*"
+      });
+
+      const res = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`);
+      if (!res.ok) throw new Error("Wikimedia API 回應異常");
+      const data = await res.json();
+      if (!data.query || !data.query.pages) return [];
+
+      const validMimes = new Set(["image/jpeg", "image/png", "image/svg+xml", "image/gif", "image/webp"]);
+      const pages = Object.values(data.query.pages)
+        .filter(p => p.imageinfo && p.imageinfo[0] && validMimes.has(p.imageinfo[0].mime))
+        .sort((a, b) => (a.index || 999) - (b.index || 999));
+
+      // Lightly prioritize classic medical atlases (Gray's, Sobotta, OpenStax, Anatomography)
+      pages.sort((a, b) => {
+        const score = (title) => {
+          const t = title.toLowerCase();
+          if (t.includes("gray") || t.includes("openstax") || t.includes("anatomography") || t.includes("sobotta") || t.includes("brows") || t.includes("diagram")) return 0;
+          return 1;
+        };
+        return score(a.title) - score(b.title);
+      });
+
+      return pages.slice(0, 8).map(p => {
+        const info = p.imageinfo[0];
+        const meta = info.extmetadata || {};
+        const desc = meta.ImageDescription ? meta.ImageDescription.value.replace(/<[^>]+>/g, "").trim() : "";
+        const license = meta.LicenseShortName ? meta.LicenseShortName.value : "Wikimedia Commons";
+        return {
+          title: p.title.replace(/^File:/, ""),
+          thumbUrl: info.thumburl || info.url,
+          fullUrl: info.url,
+          descUrl: info.descriptionurl,
+          desc: desc.slice(0, 180),
+          license
+        };
+      });
+    }
+
+    async function fetchWikimediaImages(query) {
+      updateFallbackLinks(query);
+      thumbStrip.innerHTML = "";
+      imgCaption.textContent = "";
+      imgStage.innerHTML = `
+        <div class="img-loader">
+          <div class="spinner"></div>
+          <div>正在從 Wikimedia Commons 搜尋「${esc(query)}」解剖圖譜...</div>
+        </div>
+      `;
+
+      try {
+        let images = imageCache.get(query);
+        if (!images) {
+          images = await queryCommonsAPI(query);
+          // Fallback broadening if specific landmark returned 0 images
+          if (!images.length && query.split(" ").length > 2) {
+            const broader = query.split(" ").slice(0, 2).join(" ") + " anatomy";
+            images = await queryCommonsAPI(broader);
+          }
+          imageCache.set(query, images);
+        }
+
+        if (!images.length) {
+          imgStage.innerHTML = `
+            <div class="img-loader">
+              <div style="font-size:28px;margin-bottom:6px;">🖼️</div>
+              <div>Wikimedia Commons 查無直接相符的圖片。</div>
+              <div style="margin-top:4px;font-size:12px;">您可以簡化上方英文關鍵字重試，或點擊下方 Google 圖片搜尋。</div>
+            </div>
+          `;
+          return;
+        }
+
+        renderImageGallery(images, 0);
+      } catch (err) {
+        imgStage.innerHTML = `
+          <div class="img-loader">
+            <div style="font-size:26px;margin-bottom:6px;">⚠️</div>
+            <div>無法連線至 Wikimedia Commons API（請確認網路連線）。</div>
+            <div style="margin-top:4px;font-size:12px;">您仍可使用下方的 Google 圖片搜尋備用連結。</div>
+          </div>
+        `;
+      }
+    }
+
+    function renderImageGallery(images, activeIndex) {
+      const current = images[activeIndex];
+      imgStage.innerHTML = `
+        <a href="${esc(current.descUrl || current.fullUrl)}" target="_blank" rel="noopener noreferrer" title="點擊檢視原始高解析圖檔">
+          <img src="${esc(current.thumbUrl)}" alt="${esc(current.title)}" loading="lazy" />
+        </a>
+      `;
+      imgCaption.innerHTML = `
+        <strong>${esc(current.title)}</strong>
+        ${current.desc ? `<div style="margin-top:3px;">${esc(current.desc)}${current.desc.length >= 180 ? "..." : ""}</div>` : ""}
+        <div style="margin-top:3px;font-size:11px;opacity:0.8;">來源：Wikimedia Commons (${esc(current.license)}) — 點擊圖片可檢視大圖</div>
+      `;
+
+      if (images.length > 1) {
+        thumbStrip.innerHTML = images.map((img, idx) => `
+          <div class="thumb-item ${idx === activeIndex ? "active" : ""}" data-idx="${idx}" title="${esc(img.title)}">
+            <img src="${esc(img.thumbUrl)}" alt="${esc(img.title)}" loading="lazy" />
+          </div>
+        `).join("");
+
+        thumbStrip.querySelectorAll(".thumb-item").forEach(el => {
+          el.addEventListener("click", () => {
+            renderImageGallery(images, Number(el.dataset.idx));
+          });
+        });
+      } else {
+        thumbStrip.innerHTML = "";
+      }
+    }
+
+    // ==================== CONTROLS & EVENTS ====================
+    // Quiz Mode Switcher
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        quizMode = btn.dataset.mode;
+
+        document.body.classList.remove("hide-zh", "hide-en");
+        document.querySelectorAll(".revealed").forEach(el => el.classList.remove("revealed"));
+
+        if (quizMode === "hide-zh") {
+          document.body.classList.add("hide-zh");
+          quizHint.textContent = "測驗中：點擊灰色中文遮罩可單獨翻牌查看答案";
+        } else if (quizMode === "hide-en") {
+          document.body.classList.add("hide-en");
+          quizHint.textContent = "測驗中：點擊灰色英文遮罩可單獨翻牌查看答案";
+        } else {
+          quizHint.textContent = "點擊構造看圖譜；測驗模式可點遮罩翻牌";
+        }
+      });
+    });
+
+    // Search Input
+    searchInput.addEventListener("input", () => {
+      searchTerm = searchInput.value;
+      searchClear.style.display = searchTerm ? "block" : "none";
+      renderMain();
+    });
+
+    window.clearSearch = function () {
+      searchInput.value = "";
+      searchTerm = "";
+      searchClear.style.display = "none";
+      renderMain();
+    };
+    searchClear.addEventListener("click", window.clearSearch);
+
+    // Collapse / Expand All
+    toggleAllBtn.addEventListener("click", () => {
+      allCollapsed = !allCollapsed;
+      document.querySelectorAll(".bone-card").forEach(card => {
+        card.classList.toggle("collapsed", allCollapsed);
+      });
+      toggleAllBtn.textContent = allCollapsed ? "📂 全部展開" : "📂 全部收合";
+    });
+
+    // Print / Export PDF
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    // Drawer Controls
+    closeDrawerBtn.addEventListener("click", closeImageDrawer);
+    drawerSearchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = drawerQueryInput.value.trim();
+      if (q) fetchWikimediaImages(q);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeImageDrawer();
+        document.body.classList.remove("sidebar-open");
+      }
+    });
+
+    // Mobile Sidebar
+    menuBtn.addEventListener("click", () => {
+      document.body.classList.toggle("sidebar-open");
+    });
+    backdrop.addEventListener("click", () => {
+      document.body.classList.remove("sidebar-open");
+    });
+
+    // Active Sidebar Section Highlight
+    let observer;
+    function setupScrollSpy() {
+      if (observer) observer.disconnect();
+      const sections = document.querySelectorAll(".chapter-section");
+      if (!sections.length) return;
+
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id.replace("sec-", "");
+            sidebarNav.querySelectorAll(".nav-link").forEach(link => {
+              link.classList.toggle("active", link.dataset.sec === id);
+            });
+          }
+        });
+      }, { rootMargin: "-20% 0px -65% 0px" });
+
+      sections.forEach(s => observer.observe(s));
+    }
+
+    // ==================== INIT ====================
+    renderSidebar();
+    renderMain();
+  </script>
+</body>
+</html>
+
